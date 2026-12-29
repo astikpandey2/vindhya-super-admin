@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vindhya Super Admin</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#19263b;--line:#263650;--text:#edf4ff;--muted:#9aabc4;--blue:#38bdf8;--green:#22c55e;--red:#fb7185;--amber:#fbbf24}*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#08111f,#101d34);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}.wrap{max-width:1200px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#06b6d4,#2563eb);display:grid;place-items:center;font-size:22px}.brand h1{font-size:18px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid #245c51;background:#10372f;color:#86efac;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:800}.card{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 12px 35px #0002}.login{max-width:430px;margin:9vh auto}.login h2{margin:0 0 8px}.muted{color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1729;color:var(--text);outline:none}button{border:0;border-radius:10px;padding:11px 14px;background:#087eaa;color:white;font-weight:800;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#293950}.danger{background:#a52c48}.green{background:#087a53}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stat strong{font-size:25px;display:block;margin:7px 0}.stat span{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:220px 1fr;gap:14px}.nav{display:flex;flex-direction:column;gap:7px}.nav button{text-align:left;background:transparent;border:1px solid transparent;color:var(--muted)}.nav button.active,.nav button:hover{background:#1a2b43;border-color:#2d4768;color:white}.content{min-width:0}.section{display:none}.section.active{display:block}.section h2{margin:0 0 14px;font-size:18px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}th{color:#9fb4d2;background:#101a2b;position:sticky;top:0}td{color:#e4edfa}.avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#263650;vertical-align:middle;margin-right:7px}.tag{padding:4px 8px;border-radius:20px;background:#25364d;color:#c5d8f2;font-size:10px}.tag.ok{background:#123c31;color:#86efac}.tag.bad{background:#482132;color:#fda4af}.hide{display:none!important}.notice{padding:11px;border-radius:10px;background:#342b17;color:#fde68a;font-size:12px;line-height:1.5;margin:12px 0}.msg{padding:10px;border-radius:10px;background:#0e1a2b;margin-top:10px;color:#cbd5e1;white-space:pre-wrap}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 9px;font-size:11px}.profile{display:flex;gap:13px;align-items:center;margin:12px 0}.profile img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#263650}.small{font-size:11px;color:var(--muted)}@media(max-width:760px){.wrap{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(2,1fr)}.nav button{font-size:12px;padding:9px}.top{align-items:flex-start}.brand h1{font-size:16px}}
+
+/* Report ban duration picker */
+.ban-modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}
+.ban-modal-backdrop.show{display:flex}
+.ban-modal{width:min(100%,390px);background:#142238;border:1px solid #304663;border-radius:20px;padding:20px;box-shadow:0 24px 80px #0009}
+.ban-modal h3{margin:0 0 6px;font-size:19px}.ban-modal p{margin:0 0 16px;color:#9aabc4;font-size:13px}
+.ban-duration-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ban-duration-grid button{min-height:54px;background:#203652;border:1px solid #365477;color:#edf4ff;font-size:14px}.ban-duration-grid button:last-child{grid-column:1/-1;background:#76283d;border-color:#a6425b}
+.ban-modal-cancel{width:100%;margin-top:12px;background:#293950}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">🛡️</div><div><h1>VINDHYA SUPER ADMIN</h1><p>Messenger Pro · Secure Control Center</p></div></div><span class="pill">FIREBASE SPARK READY</span></header>
+<section id="login" class="card login"><h2>Admin Login</h2><p class="muted">अपने ऐप वाले अधिकृत Firebase खाते से लॉगिन करें।</p><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="loginBtn" style="width:100%;margin-top:14px">Email / Password Login</button><button id="googleLoginBtn" class="secondary" style="width:100%;margin-top:10px">🌐 Continue with Google</button><div id="loginMsg" class="msg">अपने Vindhya Chat वाले Google खाते से भी लॉगिन कर सकते हैं।</div><p class="small">यह पैनल केवल Firebase Authentication और /admins/{authUid} में अनुमति मिलने पर खुलेगा।</p></section>
+<main id="dashboard" class="hide">
+<div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="small" id="who"></div><button class="secondary" id="logoutBtn">Logout</button></div>
+<div class="stats"><div class="card stat"><span>Total Registered Profiles</span><strong id="totalUsers">—</strong><span>users node</span></div><div class="card stat"><span>Online Now</span><strong id="onlineUsers">—</strong><span>online = true</span></div><div class="card stat"><span>Live Voice Rooms</span><strong id="totalRooms">—</strong><span>voice_rooms node</span></div><div class="card stat"><span>Pending Reports</span><strong id="pendingReports">—</strong><span>reports node</span></div></div>
+<div class="layout"><aside class="card nav"><button class="active" data-tab="overview">📊 Overview</button><button data-tab="users">👥 User Management</button><button data-tab="admins">🛡️ Admin Management</button><button data-tab="reports">🚩 Reports</button><button data-tab="bans">⛔ Ban Management</button><button data-tab="rooms">🎙️ Voice Rooms</button><button data-tab="wallets">🪙 Wallets</button></aside>
+<div class="card content">
+<section id="overview" class="section active"><h2>Dashboard Overview</h2><p class="muted">डेटा Firebase Realtime Database से live sync होगा। उपलब्धता आपके मौजूदा database records और Rules पर निर्भर है।</p><div class="notice">महत्वपूर्ण: Spark plan में Cloud Functions/Admin SDK backend शामिल नहीं है। इसलिए पहले से मौजूद app profile data दिखेगा; Firebase Authentication के सभी accounts की सूची client-side से नहीं निकाली जा सकती।</div><div id="health" class="msg">Database connection जाँची जा रही है…</div></section>
+<section id="users" class="section"><h2>Users · UID Search</h2><div class="row"><input id="userSearch" placeholder="Numeric UID, नाम या email खोजें"><button id="searchUserBtn">Search</button></div><div id="userResult"></div><div class="table-wrap"><table><thead><tr><th>Profile</th><th>Numeric UID</th><th>Email</th><th>Status</th><th>Created</th></tr></thead><tbody id="usersBody"></tbody></table></div></section>
+<section id="admins" class="section"><h2>Admin Management</h2><p class="muted">किसी प्रोफाइल को UID से खोजें, फिर उसके Firebase Auth UID पर admin role जोड़ा जाएगा।</p><div class="row"><input id="adminSearch" placeholder="Numeric UID"><button id="findAdminUser">Find User</button></div><div id="adminUserResult"></div><div class="table-wrap"><table><thead><tr><th>Admin Auth UID</th><th>Role</th><th>Action</th></tr></thead><tbody id="adminsBody"></tbody></table></div><div class="notice">पहला Super Admin Firebase Console में /admins/{आपका Firebase Auth UID} = true बनाकर bootstrap करना होगा। उसके बाद यह पैनल अन्य Admin जोड़ सकेगा।</div></section>
+<section id="reports" class="section"><h2>Report Center</h2><p class="muted">यहाँ /reports में सेव की गई शिकायतें दिखाई देंगी। अभी ऐप फाइलों में Report submission feature मौजूद नहीं है; उसे ऐप में भी जोड़ना होगा।</p><div class="table-wrap"><table><thead><tr><th>Report</th><th>Reporter</th><th>Reported UID</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody id="reportsBody"></tbody></table></div></section>
+<section id="bans" class="section"><h2>Global Ban Management</h2><div class="row"><input id="banUid" placeholder="Numeric UID"><select id="banDuration"><option value="1">1 दिन</option><option value="7">7 दिन</option><option value="30">30 दिन</option><option value="permanent">Permanent</option></select></div><label>Ban reason</label><input id="banReason" placeholder="कारण लिखें"><button id="banBtn" class="danger" style="margin-top:10px">Apply Global Ban</button><div class="table-wrap"><table><thead><tr><th>UID</th><th>Reason</th><th>Type</th><th>Expiry</th><th>Action</th></tr></thead><tbody id="bansBody"></tbody></table></div><div class="notice">Ban लगाने पर रिकॉर्ड /bans में सेव होगा और सभी Voice Rooms में उस Numeric UID की Seat, Pending Request, Presence और Signal entries हटाई जाएँगी। ऐप में Ban enforcement और Firebase Rules अलग से लागू होने चाहिए।</div></section>
+<section id="rooms" class="section"><h2>Voice Rooms</h2><p class="muted">Host के Numeric UID से कमरा खोजें या किसी कमरे को Firebase से स्थायी रूप से हटाएँ।</p><div class="row"><input id="roomUidSearch" inputmode="numeric" placeholder="Host UID डालें (जैसे 10000)"><button id="searchRoomBtn">Search</button><button id="clearRoomSearchBtn" class="secondary">Clear</button></div><div id="roomSearchMsg" class="small" style="margin:10px 0"></div><div class="table-wrap"><table><thead><tr><th>Room ID</th><th>Name</th><th>Host UID</th><th>Status</th><th>Members</th><th>Action</th></tr></thead><tbody id="roomsBody"></tbody></table></div><div class="notice">Permanent Delete करने पर चुना हुआ पूरा रिकॉर्ड /voice_rooms/{roomId} से हटेगा। यह कार्रवाई वापस नहीं की जा सकती।</div></section>
+<section id="wallets" class="section"><h2>Wallet Overview</h2><div class="table-wrap"><table><thead><tr><th>Numeric UID</th><th>Coins</th><th>Welcome Bonus</th></tr></thead><tbody id="walletsBody"></tbody></table></div></section>
+</div></div></main>
+</div>
+
+<div id="banDurationModal" class="ban-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="banDurationTitle">
+  <div class="ban-modal">
+    <h3 id="banDurationTitle">⛔ Ban की अवधि चुनें</h3>
+    <p>इस Report किए गए User पर कितने समय का Ban लगाना है?</p>
+    <div class="ban-duration-grid">
+      <button type="button" data-ban-duration="1">1 दिन</button>
+      <button type="button" data-ban-duration="7">7 दिन</button>
+      <button type="button" data-ban-duration="30">30 दिन</button>
+      <button type="button" data-ban-duration="permanent">♾️ हमेशा के लिए</button>
+    </div>
+    <button type="button" id="banDurationCancel" class="ban-modal-cancel">Cancel</button>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyDoSxtMpkHLm8N65bVyiUyTlBxeQDavH7I",authDomain:"vindhya-messanger.firebaseapp.com",databaseURL:"https://vindhya-messanger-default-rtdb.firebaseio.com",projectId:"vindhya-messanger",storageBucket:"vindhya-messanger.firebasestorage.app",messagingSenderId:"1027156236558",appId:"1:1027156236558:web:4f35341df073ae2164df5f",measurementId:"G-519X9K17LN"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database();let me=null,cache={users:{},admins:{},reports:{},bans:{},rooms:{},wallets:{}};
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const date=v=>v?new Date(Number(v)).toLocaleString():'—';
+function showMsg(id,msg){$(id).textContent=msg}
+function chooseReportBanDuration(){
+  return new Promise(resolve=>{
+    const modal=$('banDurationModal');
+    const finish=value=>{modal.classList.remove('show');modal.querySelectorAll('[data-ban-duration]').forEach(b=>b.onclick=null);$('banDurationCancel').onclick=null;modal.onclick=null;resolve(value)};
+    modal.querySelectorAll('[data-ban-duration]').forEach(btn=>btn.onclick=()=>finish(btn.dataset.banDuration));
+    $('banDurationCancel').onclick=()=>finish(null);
+    modal.onclick=e=>{if(e.target===modal)finish(null)};
+    modal.classList.add('show');
+  });
+}
+
+$('loginBtn').onclick=async()=>{showMsg('loginMsg','Signing in…');try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value)}catch(e){showMsg('loginMsg','Email Login error: '+(e.code||'')+' '+e.message)}};
+const googleProvider=new firebase.auth.GoogleAuthProvider();
+googleProvider.setCustomParameters({prompt:'select_account'});
+$('googleLoginBtn').onclick=async()=>{
+  showMsg('loginMsg','Google sign-in शुरू हो रहा है…');
+  try{
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    try{
+      await auth.signInWithPopup(googleProvider);
+    }catch(popupError){
+      if(['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request','auth/operation-not-supported-in-this-environment'].includes(popupError.code)){
+        showMsg('loginMsg','Google redirect पर भेज रहे हैं…');
+        await auth.signInWithRedirect(googleProvider);
+      }else{
+        throw popupError;
+      }
+    }
+  }catch(e){showMsg('loginMsg','Google Login error: '+(e.code||'')+' '+e.message)}
+};
+auth.getRedirectResult().then(result=>{
+  if(result&&result.user) showMsg('loginMsg','Google account मिला: '+(result.user.email||'')+' · UID जाँचा जा रहा है…');
+}).catch(e=>showMsg('loginMsg','Google Redirect error: '+(e.code||'')+' '+e.message));
+$('logoutBtn').onclick=()=>auth.signOut();
+auth.onAuthStateChanged(async user=>{
+  me=user;
+  if(!user){$('login').classList.remove('hide');$('dashboard').classList.add('hide');return}
+  showMsg('loginMsg','Firebase UID जाँचा जा रहा है: '+user.uid);
+  try{
+    const s=await db.ref('admins/'+user.uid).once('value');
+    const adminRecord=s.val();
+    const allowed=adminRecord===true || (adminRecord && typeof adminRecord==='object' && (adminRecord.role==='superadmin' || adminRecord.role==='admin' || adminRecord.active===true));
+    if(!allowed){
+      showMsg('loginMsg','Google Login सफल है, लेकिन Admin अनुमति नहीं मिली। इस Google खाते का UID: '+user.uid+' | /admins/'+user.uid+' में role=\"superadmin\" होना चाहिए। Database record मिला: '+JSON.stringify(adminRecord));
+      await auth.signOut();
+      return;
+    }
+    $('login').classList.add('hide');$('dashboard').classList.remove('hide');
+    $('who').textContent='Signed in: '+(user.email||'')+' · Auth UID: '+user.uid;
+    startLive();
+    clearExistingBannedUsersFromVoiceRooms().catch(e=>{ $('health').textContent+=' | Banned-seat cleanup failed: '+(e.message||e); });
+  }catch(e){
+    showMsg('loginMsg','Admin verification / Database read error: '+(e.code||'')+' '+e.message+' · UID: '+user.uid);
+    await auth.signOut();
+  }
+});
+function listen(path,key,cb){db.ref(path).on('value',s=>{cache[key]=s.val()||{};cb(cache[key])},e=>{$('health').textContent=path+' read failed: '+e.message})}
+function startLive(){ $('health').textContent='Connected. Live database listeners active.';listen('users','users',renderUsers);listen('admins','admins',renderAdmins);listen('reports','reports',renderReports);listen('bans','bans',renderBans);listen('voice_rooms','rooms',renderRooms);listen('wallets','wallets',renderWallets)}
+function renderUsers(data){const a=Object.entries(data);$('totalUsers').textContent=a.length;$('onlineUsers').textContent=a.filter(([,u])=>u&&u.online).length;$('usersBody').innerHTML=a.slice(0,250).map(([id,u])=>`<tr><td>${u.photo?`<img class="avatar" src="${esc(u.photo)}">`:''}${esc(u.name||'User')}</td><td>${esc(id)}</td><td>${esc(u.email||'—')}</td><td><span class="tag ${u.online?'ok':''}">${u.online?'Online':'Offline'}</span></td><td>${date(u.createdAt)}</td></tr>`).join('')||'<tr><td colspan="5">No users found</td></tr>'}
+function renderAdmins(data){$('adminsBody').innerHTML=Object.entries(data).map(([uid,v])=>`<tr><td>${esc(uid)}</td><td>${v===true?'Admin':(v&&v.role?v.role:'—')}</td><td><button class="danger" onclick="removeAdmin('${esc(uid)}')">Remove Admin</button></td></tr>`).join('')||'<tr><td colspan="3">No admins</td></tr>'}
+function renderReports(data){const rows=Object.entries(data);$('pendingReports').textContent=rows.filter(([,r])=>(r.status||'pending')==='pending').length;$('reportsBody').innerHTML=rows.map(([id,r])=>`<tr><td>${esc(id)}</td><td>${esc(r.reporterUid||'—')}</td><td>${esc(r.reportedUid||'—')}</td><td>${esc(r.reason||'—')}</td><td>${esc(r.status||'pending')}</td><td><div class="actions"><button class="green" onclick="setReport('${esc(id)}','reviewed')">Review</button><button class="danger" onclick="banReportedUser('${esc(id)}')">⛔ Ban</button></div></td></tr>`).join('')||'<tr><td colspan="6">No reports</td></tr>'}
+function renderBans(data){$('bansBody').innerHTML=Object.entries(data).map(([uid,b])=>`<tr><td>${esc(uid)}</td><td>${esc(b.reason||'—')}</td><td>${b.permanent?'Permanent':'Temporary'}</td><td>${b.permanent?'Never':date(b.expiresAt)}</td><td><button class="green" onclick="unban('${esc(uid)}')">Unban</button></td></tr>`).join('')||'<tr><td colspan="5">No active bans</td></tr>'}
+let roomUidFilter='';
+function renderRooms(data){
+  const all=Object.entries(data||{});
+  $('totalRooms').textContent=all.length;
+  const a=roomUidFilter?all.filter(([id,r])=>String(r?.hostId??'')===roomUidFilter):all;
+  $('roomsBody').innerHTML=a.map(([id,r])=>`<tr><td>${esc(id)}</td><td>${esc(r.name||'—')}</td><td>${esc(r.hostId||'—')}</td><td>${esc(r.status|| (r.locked?'locked':'open'))}</td><td>${Object.keys(r.seats||{}).filter(k=>r.seats[k]&&r.seats[k].uid).length}</td><td><button class="danger" onclick="deleteVoiceRoom(decodeURIComponent('${encodeURIComponent(id)}'))">🗑️ Permanent Delete</button></td></tr>`).join('')||`<tr><td colspan="6">${roomUidFilter?'इस Host UID का कोई Voice Room नहीं मिला।':'No rooms'}</td></tr>`;
+  if(roomUidFilter)$('roomSearchMsg').textContent=`Host UID ${roomUidFilter} के लिए ${a.length} room मिला।`;
+  else $('roomSearchMsg').textContent=`कुल ${all.length} Voice Room`;
+}
+$('searchRoomBtn').onclick=()=>{
+  const q=$('roomUidSearch').value.trim();
+  if(!q){alert('कृपया Host UID डालें।');return;}
+  roomUidFilter=q;renderRooms(cache.rooms);
+};
+$('roomUidSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchRoomBtn').click()});
+$('clearRoomSearchBtn').onclick=()=>{$('roomUidSearch').value='';roomUidFilter='';renderRooms(cache.rooms)};
+window.deleteVoiceRoom=async id=>{
+  if(!me){alert('Admin session उपलब्ध नहीं है।');return;}
+  const room=cache.rooms[id];
+  if(!room){alert('यह Voice Room पहले ही हट चुका है या उपलब्ध नहीं है।');return;}
+  const host=String(room.hostId??'Unknown');
+  if(!confirm(`चेतावनी: Host UID ${host} का Voice Room स्थायी रूप से हटाना है?\n\nRoom ID: ${id}\nइस कमरे के Seats और Members सहित पूरा रिकॉर्ड हट जाएगा। यह वापस नहीं होगा।`))return;
+  try{
+    await db.ref('voice_rooms').child(id).remove();
+    alert('Voice Room Firebase से स्थायी रूप से हटा दिया गया।');
+  }catch(e){
+    alert('Room delete नहीं हुआ: '+(e.message||e));
+  }
+};
+function renderWallets(data){$('walletsBody').innerHTML=Object.entries(data).map(([uid,w])=>`<tr><td>${esc(uid)}</td><td>${Number(w.coins)||0}</td><td>${w.welcomeClaimed?'Yes':'No'}</td></tr>`).join('')||'<tr><td colspan="3">No wallet data</td></tr>'}
+// Save the ban and clear this numeric UID from every live voice room in one RTDB multi-location update.
+async function clearExistingBannedUsersFromVoiceRooms(){
+  const [banSnap,roomsSnap]=await Promise.all([db.ref('bans').once('value'),db.ref('voice_rooms').once('value')]);
+  const bans=banSnap.val()||{},rooms=roomsSnap.val()||{},now=Date.now();
+  const bannedUids=Object.entries(bans).filter(([uid,b])=>b && b.active!==false && (b.permanent===true || Number(b.expiresAt)>now)).map(([uid])=>String(uid));
+  if(!bannedUids.length)return 0;
+  const banned=new Set(bannedUids),updates={};let removedSeats=0;
+  for(const [roomId,room] of Object.entries(rooms)){
+    if(!room || typeof room!=='object')continue;
+    for(const [seatKey,seat] of Object.entries(room.seats||{})){
+      if(seat && seat.uid!==undefined && banned.has(String(seat.uid))){updates['voice_rooms/'+roomId+'/seats/'+seatKey]=null;removedSeats++;}
+    }
+    for(const uid of bannedUids){
+      updates['voice_rooms/'+roomId+'/seatRequests/'+uid]=null;
+      updates['voice_rooms/'+roomId+'/presence/'+uid]=null;
+      updates['voice_rooms/'+roomId+'/signals/'+uid]=null;
+    }
+  }
+  if(Object.keys(updates).length)await db.ref().update(updates);
+  return removedSeats;
+}
+
+async function saveBanAndClearVoiceSeats(uid, banRecord){
+  uid=String(uid).trim();
+  const updates={};
+  updates['bans/'+uid]=banRecord;
+  const roomsSnap=await db.ref('voice_rooms').once('value');
+  const rooms=roomsSnap.val()||{};
+  let removedSeats=0;
+  for(const [roomId,room] of Object.entries(rooms)){
+    if(!room || typeof room!=='object') continue;
+    const seats=room.seats||{};
+    for(const [seatKey,seat] of Object.entries(seats)){
+      if(seat && seat.uid!==undefined && String(seat.uid)===uid){
+        updates['voice_rooms/'+roomId+'/seats/'+seatKey]=null;
+        removedSeats++;
+      }
+    }
+    // Clear any pending admission or live media/presence records for this UID too.
+    updates['voice_rooms/'+roomId+'/seatRequests/'+uid]=null;
+    updates['voice_rooms/'+roomId+'/presence/'+uid]=null;
+    updates['voice_rooms/'+roomId+'/signals/'+uid]=null;
+  }
+  await db.ref().update(updates);
+  return removedSeats;
+}
+
+function findUser(uid){return cache.users[String(uid||'').trim()]||null}function userCard(uid,u,adminMode){if(!u)return '<div class="msg">इस Numeric UID का profile /users में नहीं मिला।</div>';const authUid=u.authUid||'';return `<div class="card" style="margin-top:12px;background:#0e1a2b"><div class="profile">${u.photo?`<img src="${esc(u.photo)}">`:'<div class="logo">👤</div>'}<div><b>${esc(u.name||'User')}</b><div class="small">Numeric UID: ${esc(uid)}</div><div class="small">${esc(u.email||'')}</div><div class="small">Firebase Auth UID: ${esc(authUid||'Not stored')}</div></div></div>${adminMode?`<button class="green" ${!authUid?'disabled':''} onclick="makeAdmin('${esc(uid)}')">Make Admin</button>`:''}</div>`}
+$('searchUserBtn').onclick=()=>{const q=$('userSearch').value.trim();let uid=q;if(!findUser(q)){const hit=Object.entries(cache.users).find(([id,u])=>String(u.name||'').toLowerCase().includes(q.toLowerCase())||String(u.email||'').toLowerCase()===q.toLowerCase());if(hit)uid=hit[0]}$('userResult').innerHTML=userCard(uid,findUser(uid),false)};
+$('findAdminUser').onclick=()=>{const uid=$('adminSearch').value.trim();$('adminUserResult').innerHTML=userCard(uid,findUser(uid),true)};
+window.makeAdmin=async uid=>{const u=findUser(uid);if(!u?.authUid)return alert('Profile में authUid उपलब्ध नहीं है।');if(!confirm(`${u.name||uid} को Admin बनाएं?`))return;try{await db.ref('admins/'+u.authUid).set(true);alert('Admin role saved.');}catch(e){alert('Admin role save नहीं हुआ: '+e.message)}};
+window.removeAdmin=async uid=>{if(uid===me.uid)return alert('अपने current admin access को यहाँ से remove नहीं कर सकते।');if(!confirm('इस Admin का access हटाएँ?'))return;try{await db.ref('admins/'+uid).remove()}catch(e){alert(e.message)}};
+$('banBtn').onclick=async()=>{const uid=$('banUid').value.trim(),duration=$('banDuration').value,reason=$('banReason').value.trim();if(!uid||!findUser(uid))return alert('पहले सही Numeric UID डालें जो /users में मौजूद हो।');if(!reason)return alert('Ban reason लिखें।');const permanent=duration==='permanent',now=Date.now();if(!confirm(`UID ${uid} पर ${permanent?'Permanent':duration+' दिन'} Global Ban लगाएँ?`))return;try{const removed=await saveBanAndClearVoiceSeats(uid,{uid,reason,permanent,createdAt:now,expiresAt:permanent?null:now+Number(duration)*86400000,issuedBy:me.uid,active:true});alert('Ban सफलतापूर्वक लगाया गया। '+removed+' Voice Seat(s) खाली की गईं।')}catch(e){alert('Ban save/Seat cleanup failed: '+(e.message||e))}};
+window.unban=async uid=>{if(!confirm('UID '+uid+' का ban हटाएँ?'))return;try{await db.ref('bans/'+uid).remove()}catch(e){alert(e.message)}};
+window.banReportedUser=async id=>{
+  if(!me){alert('Admin session उपलब्ध नहीं है।');return;}
+  const report=cache.reports[id];
+  if(!report){alert('यह Report उपलब्ध नहीं है।');return;}
+  const uid=String(report.reportedUid??'').trim();
+  if(!uid){alert('इस Report में Reported UID नहीं मिला, इसलिए Ban नहीं लगाया जा सकता।');return;}
+  if(!/^\d+$/.test(uid)){alert('Reported UID सही Numeric UID नहीं है: '+uid);return;}
+  const choice=await chooseReportBanDuration();
+  if(choice===null)return;
+  const reason=String(report.reason||'Report के आधार पर Admin action').trim();
+  const permanent=choice==='permanent',now=Date.now();
+  if(!confirm(`Report ${id} के आधार पर UID ${uid} पर ${permanent?'Permanent':choice+' दिन'} Ban लगाएँ?\nकारण: ${reason}\n\nBan Management में रिकॉर्ड सेव होगा।`))return;
+  try{
+    const removed=await saveBanAndClearVoiceSeats(uid,{uid,reason,permanent,createdAt:now,expiresAt:permanent?null:now+Number(choice)*86400000,issuedBy:me.uid,active:true,source:'report',reportId:id});
+    alert('Ban सफलतापूर्वक लगाया गया। Ban Management में रिकॉर्ड सेव है और '+removed+' Voice Seat(s) खाली की गईं।');
+  }catch(e){alert('Ban save नहीं हुआ: '+(e.message||e));}
+};
+window.setReport=async(id,status)=>{try{await db.ref('reports/'+id+'/status').set(status);await db.ref('reports/'+id+'/reviewedBy').set(me.uid);await db.ref('reports/'+id+'/reviewedAt').set(Date.now())}catch(e){alert(e.message)}};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+</script></body></html>
